@@ -48,6 +48,7 @@ def run_simulation(): # Runs a simulation with user-defined parameters and displ
         for day_count, daily_profit in enumerate(daily_profits, start=1):
             writer.writerow([simulation_number, product_name, day_count, daily_profit])
 
+    # AI polished graphing code.
     day_counts = list(range(1, days_tested + 1))
     figure, axis = plt.subplots(figsize=(9, 5), dpi=150)
     axis.plot(day_counts, daily_profits, color="#4C72B0", linewidth=2.5,
@@ -61,6 +62,7 @@ def run_simulation(): # Runs a simulation with user-defined parameters and displ
         weight="bold",
         pad=12
     )
+    
     axis.grid(axis="y", linestyle="--", alpha=0.35)
     axis.spines["top"].set_visible(False)
     axis.spines["right"].set_visible(False)
@@ -82,6 +84,9 @@ def fetch_simulation(simulation_number): # Fetches a specific simulation from Si
 
     day_counts = [int(row["DayCount"]) for row in rows]
     daily_profits = [float(row["Profit"]) for row in rows]
+
+    # AI polished graphing code.
+    
     figure, axis = plt.subplots(figsize=(9, 5), dpi=150)
     axis.plot(day_counts, daily_profits, color="#4C72B0", linewidth=2.5,
               marker="o", markersize=4)
