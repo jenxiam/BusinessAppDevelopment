@@ -14,6 +14,7 @@ import os
 import serviceoperation as so
 import servicesimulation as ss
 
+# Prints the menu and all the options, then takes user input to run the appropriate function.
 while True:
     print("Computer repair shop terminal")
     print("=" * 29)
@@ -26,36 +27,36 @@ while True:
     print("7. Clear Output")
     print(f'{"=" * 29}\n')
 
-    choice = input("Enter your choice: ")
+    choice = input("Enter your choice: ") # Input from the user.
     if choice == "1":
-        so.view_service_log()
+        so.view_service_log() # Views service log history that is currently printed out in ServiceLog.csv.
     elif choice == "2":
-        so.generate_report()
+        so.generate_report() # Generates a report of current sales of current products.
     elif choice == "3":
-        so.add_or_remove_log()
+        so.add_or_remove_log() # Allows the user to add or remove service logs from ServiceLog.csv.
     elif choice == "4":
         print(f"\nSimulation options:")
         print("=" * 29)
         choice2 = input(f"1. Run Simulation\n2. Run Product Simulation\n3. Fetch Simulation Numbers\n4. View Previous Simulation\n5. Return to Main Menu\n{f'{"=" * 29}\n'}\nEnter your choice: ")
         if choice2 == "1":
-            ss.run_simulation()
+            ss.run_simulation() # Runs a simulation with user-defined parameters and displays a graph of the results.
             continue
         elif choice2 == "2":
-            ss.future_simulation()
+            ss.future_simulation() # Runs a 1000-trial simulation with user-defined parameters and displays a graph of the results.
             continue
         elif choice2 == "3":
-            ss.fetch_simulation_numbers()
+            ss.fetch_simulation_numbers() # Fetches simulation numbers from SimulationHistory.csv and displays them.
             continue        
         elif choice2 == "4":
-            ss.fetch_simulation(input("Enter the simulation number to view: "))
+            ss.fetch_simulation(input("Enter the simulation number to view: ")) # Fetches a specific simulation from SimulationHistory.csv and displays a graph of the results.
             continue
         else:
-            continue
+            continue # Handles exit option.
     elif choice == "5":
-        so.generate_graph()
+        so.generate_graph() # Generates a graph of current product performance.
     elif choice == "6":
-        break
+        break               # Exits the program.
     elif choice == "7":
-        os.system('cls')
+        os.system('cls')    # Clears the output of the terminal.
     else:
         print("Invalid choice. Please try again.")
