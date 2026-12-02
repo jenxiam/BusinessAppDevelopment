@@ -7,7 +7,7 @@ import random
 import csv
 import matplotlib.pyplot as plt
 
-plt.style.use("seaborn-v0_8-whitegrid")
+plt.style.use("seaborn-v0_8-whitegrid") # AI graphing code to set the style of the graphs to a clean and modern look.
 
 services = {
     "Virus removal": 50.00,
