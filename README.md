@@ -57,8 +57,8 @@ Generates and prints results of a 1000-trial test of all current products' price
 
 ## How to Run
 1. Open the project folder in VS Code.
-2. Install `matplotlib` with `python -m pip install matplotlib`
-3. Run `main.py`.
+2. Install `matplotlib` with `python -m pip install matplotlib` .
+3. Run `main.py` with `python .\main.py` .
 4. Choose an option from the menu.
 
 ## Main Menu Options
