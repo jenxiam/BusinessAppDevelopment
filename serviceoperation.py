@@ -6,7 +6,7 @@ It will also provide functions to view the service log and generate graphs based
 import csv
 import matplotlib.pyplot as plt
 
-plt.style.use("seaborn-v0_8-whitegrid")
+plt.style.use("seaborn-v0_8-whitegrid") # AI graphing code to set the style of the graphs to a clean and modern look.
 
 # This function opens ServiceLog.csv and prints out the contents of the file to the terminal.
 def view_service_log():
@@ -20,7 +20,9 @@ def generate_report():
     with open("ServiceLog.csv", "r") as f:
         reader = csv.reader(f)
         rows = list(reader)
-    total_revenue = sum(float(row[3]) for row in rows[1:])
+    total_revenue = 0
+    for row in rows[1:]:
+        total_revenue += float(row[3])
     total_operations = len(rows) - 1
     revenue_per_service = {}
     for row in rows[1:]:
@@ -61,7 +63,10 @@ def add_or_remove_log():
         name_to_remove = input("Enter name to remove: ")
         if rows:
             header, data_rows = rows[0], rows[1:]
-            filtered = [row for row in data_rows if not row or row[0] != name_to_remove] # Filters out the rows that match the name to remove and removes the most recent entry if there are multiple entries with the same name.
+            filtered = []
+            for row in data_rows:
+                if not row or row[0] != name_to_remove:
+                    filtered.append(row)
             row_write = [header] + filtered
         else:
             row_write = []
@@ -77,16 +82,30 @@ def generate_graph(): # This function generates a bar graph of the number of tim
     with open("ServiceLog.csv", "r") as f:
         reader = csv.reader(f)
         rows = list(reader)
-    services = [row[2] for row in rows[1:]]
+    services = []
+    for row in rows[1:]:
+        services.append(row[2])
     count = {}
     for service in services:
         if service in count:
             count[service] += 1
         else:
             count[service] = 1
-    sorted_counts = sorted(count.items(), key=lambda item: item[1], reverse=True)
-    labels = [item[0] for item in sorted_counts]
-    values = [item[1] for item in sorted_counts]
+    sorted_counts = []
+    for item in count.items():
+        inserted = False
+        for index, existing_item in enumerate(sorted_counts):
+            if item[1] > existing_item[1]:
+                sorted_counts.insert(index, item)
+                inserted = True
+                break
+        if not inserted:
+            sorted_counts.append(item)
+    labels = []
+    values = []
+    for item in sorted_counts:
+        labels.append(item[0])
+        values.append(item[1])
 
     colors = ["#4C72B0", "#55A868", "#C44E52", "#8172B2"]
     figure, axis = plt.subplots(figsize=(9, 5), dpi=150)

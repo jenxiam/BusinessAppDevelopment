@@ -40,7 +40,12 @@ def run_simulation(): # Runs a simulation with user-defined parameters and displ
     with open("SimulationHistory.csv", "a+", newline="") as f:
         f.seek(0) # Move the file pointer to the beginning of the file to read existing rows and determine the next simulation number.
         rows = list(csv.DictReader(f))
-        simulation_number = max((int(row["SimulationNumber"]) for row in rows), default=0) + 1
+        simulation_number = 0
+        for row in rows:
+            row_number = int(row["SimulationNumber"])
+            if row_number > simulation_number:
+                simulation_number = row_number
+        simulation_number += 1
         f.seek(0, 2) # Move the file pointer to the end of the file to append new rows.
         writer = csv.writer(f)
         if f.tell() == 0:
@@ -78,12 +83,18 @@ def run_simulation(): # Runs a simulation with user-defined parameters and displ
 
 def fetch_simulation(simulation_number): # Fetches a specific simulation from SimulationHistory.csv and displays a graph of the results.
     with open("SimulationHistory.csv", "r") as f:
-        rows = [row for row in csv.DictReader(f) if row["SimulationNumber"] == str(simulation_number)]
+        rows = []
+        for row in csv.DictReader(f):
+            if row["SimulationNumber"] == str(simulation_number):
+                rows.append(row)
     if not rows:
         return None
 
-    day_counts = [int(row["DayCount"]) for row in rows]
-    daily_profits = [float(row["Profit"]) for row in rows]
+    day_counts = []
+    daily_profits = []
+    for row in rows:
+        day_counts.append(int(row["DayCount"]))
+        daily_profits.append(float(row["Profit"]))
 
     # AI polished graphing code.
     
@@ -114,7 +125,17 @@ def fetch_simulation(simulation_number): # Fetches a specific simulation from Si
 def fetch_simulation_numbers(): # Fetches and displays all available simulation numbers from SimulationHistory.csv.
     with open("SimulationHistory.csv", "r") as f:
         rows = list(csv.DictReader(f))
-    simulation_numbers = sorted(set(int(row["SimulationNumber"]) for row in rows))
+    simulation_numbers = []
+    for row in rows:
+        number = int(row["SimulationNumber"])
+        if number not in simulation_numbers:
+            simulation_numbers.append(number)
+    for index in range(len(simulation_numbers)):
+        for next_index in range(index + 1, len(simulation_numbers)):
+            if simulation_numbers[next_index] < simulation_numbers[index]:
+                temporary_number = simulation_numbers[index]
+                simulation_numbers[index] = simulation_numbers[next_index]
+                simulation_numbers[next_index] = temporary_number
     print(f"\nAvailable Simulation Numbers:")
     print(f"{"=" * 29}")
     for number in simulation_numbers:
