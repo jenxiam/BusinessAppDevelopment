@@ -16,6 +16,20 @@ services = {
     "Troubleshooting": 30.00
 }
 
+def future_simulation(): # Runs a 1000-trial simulation with current services and displays a graph of the results to predict future profits based on current services demand.
+    trials = 1000
+    print(f"\nRunning a {trials}-trial simulation with current services...")
+    print(f"{'=' * 29}\n")
+    for item, price in services.items():
+        total_profit = 0
+        for i in range(trials):
+            daily_sales = random.randint(0, 100)
+            daily_profit = daily_sales * price
+            total_profit += daily_profit
+        average_profit = total_profit / trials
+        print(f"Average profit for {item}: ${average_profit:.2f}")
+    print(f"\n{"=" * 29}\n")
+
 def configure_simulation(): # Allows the user to configure a simulation by entering the product name, number of days tested, and price point.
     product_name = input("Enter the product name: ")
     try:
@@ -140,17 +154,4 @@ def fetch_simulation_numbers(): # Fetches and displays all available simulation 
     print(f"{"=" * 29}")
     for number in simulation_numbers:
         print(f"\n{number}")
-    print(f"\n{"=" * 29}\n")
-
-def future_simulation(): # Runs a 1000-trial simulation with current services and displays a graph of the results to predict future profits based on current services demand.
-    trials = 1000
-    for item, price in services.items():
-        total_profit = 0
-        for i in range(trials):
-            daily_sales = random.randint(0, 100)
-            daily_profit = daily_sales * price
-            total_profit += daily_profit
-        average_profit = total_profit / trials
-        print(f"\n")
-        print(f"Average profit for {item}: ${average_profit:.2f}")
     print(f"\n{"=" * 29}\n")
