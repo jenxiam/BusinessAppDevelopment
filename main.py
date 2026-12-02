@@ -1,5 +1,5 @@
 '''
-Chase Bradley
+Jenxiam
 BMIS365
 10/27/2026
 The main program for the Business App Final project. 
