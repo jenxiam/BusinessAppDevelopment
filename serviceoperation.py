@@ -49,30 +49,40 @@ def add_or_remove_log():
     choice = input(f"1. Add Service Log\n2. Remove Service Log\n3. Return to Main Menu\n{f'{"=" * 29}\n'}\nEnter your choice: ")
     
     if choice == "1": # This option allows the user to add a new service log entry to ServiceLog.csv.
-        with open("ServiceLog.csv", "a", newline="") as f:
-            writer = csv.writer(f)
-            name = input("Enter name: ")
-            employee = input("Enter employee: ")
-            service = input("Enter service: ")
-            cost = float(input("Enter cost: "))
-            writer.writerow([name, employee, service, f"{cost:.2f}"])
+        try:
+            with open("ServiceLog.csv", "a", newline="") as f:
+                writer = csv.writer(f)
+                name = input("Enter name: ")
+                employee = input("Enter employee: ")
+                service = input("Enter service: ")
+                cost = float(input("Enter cost: "))
+                writer.writerow([name, employee, service, f"{cost:.2f}"])
+        except ValueError:
+            print("Invalid input. Please enter a valid number for cost.")
+            return add_or_remove_log()
+        
     elif choice == "2": # This option allows the user to remove a service log entry from ServiceLog.csv based on the name of the customer.
-        with open("ServiceLog.csv", "r") as f:
-            reader = csv.reader(f)
-            rows = list(reader)
-        name_to_remove = input("Enter name to remove: ")
-        if rows:
-            header, data_rows = rows[0], rows[1:]
-            filtered = []
-            for row in data_rows:
-                if not row or row[0] != name_to_remove:
-                    filtered.append(row)
-            row_write = [header] + filtered
-        else:
-            row_write = []
-        with open("ServiceLog.csv", "w", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(row_write)
+        try:
+            with open("ServiceLog.csv", "r") as f:
+                reader = csv.reader(f)
+                rows = list(reader)
+            name_to_remove = input("Enter name to remove: ")
+            if rows:
+                header, data_rows = rows[0], rows[1:]
+                filtered = []
+                for row in data_rows:
+                    if not row or row[0] != name_to_remove:
+                        filtered.append(row)
+                row_write = [header] + filtered
+            else:
+                row_write = []
+            with open("ServiceLog.csv", "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerows(row_write)
+        except ValueError:
+            print("Invalid input. Please enter a valid name.")
+            return add_or_remove_log()
+        
     elif choice == "3": # Handles the return to the main menu option.
         return
     else:
@@ -91,21 +101,13 @@ def generate_graph(): # This function generates a bar graph of the number of tim
             count[service] += 1
         else:
             count[service] = 1
-    sorted_counts = []
-    for item in count.items():
-        inserted = False
-        for index, existing_item in enumerate(sorted_counts):
-            if item[1] > existing_item[1]:
-                sorted_counts.insert(index, item)
-                inserted = True
-                break
-        if not inserted:
-            sorted_counts.append(item)
     labels = []
     values = []
-    for item in sorted_counts:
-        labels.append(item[0])
-        values.append(item[1])
+    for service in count:
+        labels.append(service)
+        values.append(count[service])
+
+    # AI polished graphing code.
 
     colors = ["#4C72B0", "#55A868", "#C44E52", "#8172B2"]
     figure, axis = plt.subplots(figsize=(9, 5), dpi=150)
